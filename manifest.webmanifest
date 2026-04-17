@@ -1,0 +1,10 @@
+{
+  "name": "Nepal In You Radio",
+  "short_name": "Nepal In You",
+  "description": "Live streaming and offline radio studio with guest invitation links.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4ecdf",
+  "theme_color": "#b41f24",
+  "icons": []
+}

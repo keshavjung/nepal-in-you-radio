@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Nepal In You radio studio for live streaming, offline shows, and guest invitations."
+    />
+    <meta name="theme-color" content="#b41f24" />
+    <title>Nepal In You Radio</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <main class="app-shell">
+      <section class="hero card">
+        <div class="hero-copy">
+          <p class="eyebrow">Nepal In You</p>
+          <h1>Online live and offline radio, built for hosts and invited guests.</h1>
+          <p class="lede">
+            Run your station, share a guest invitation link, collect voices in the lobby,
+            and keep downloadable shows available even when the internet drops.
+          </p>
+          <div class="hero-actions">
+            <button id="installAppButton" class="button button-primary hidden">Install App</button>
+            <button id="demoGuestButton" class="button button-secondary">Open Demo Guest Tab</button>
+          </div>
+        </div>
+        <div class="hero-status">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span id="connectivityStatus">Checking connection…</span>
+          </div>
+          <dl class="metrics">
+            <div>
+              <dt>Mode</dt>
+              <dd id="modeLabel">Host Studio</dd>
+            </div>
+            <div>
+              <dt>Guest Queue</dt>
+              <dd id="guestCount">0 waiting</dd>
+            </div>
+            <div>
+              <dt>Offline Shows</dt>
+              <dd id="offlineCount">0 saved</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Live Studio</p>
+              <h2>Broadcast online</h2>
+            </div>
+            <span class="badge">Streaming</span>
+          </div>
+          <label class="field">
+            <span>Station title</span>
+            <input id="stationTitleInput" type="text" value="Nepal In You Evening Live" />
+          </label>
+          <label class="field">
+            <span>Live audio stream URL</span>
+            <input
+              id="streamUrlInput"
+              type="url"
+              placeholder="https://your-live-stream-url.example/live.mp3"
+            />
+          </label>
+          <div class="inline-actions">
+            <button id="startStreamButton" class="button button-primary">Play Stream</button>
+            <button id="stopStreamButton" class="button button-secondary">Stop</button>
+          </div>
+          <audio id="livePlayer" controls preload="none" class="player"></audio>
+          <p id="streamMessage" class="helper">
+            Add your live stream URL, then press Play Stream.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Guest Access</p>
+              <h2>Invite by link</h2>
+            </div>
+            <span class="badge">Collaboration</span>
+          </div>
+          <label class="field">
+            <span>Room name</span>
+            <input id="roomNameInput" type="text" value="Kathmandu Stories Room" />
+          </label>
+          <label class="field">
+            <span>Host display name</span>
+            <input id="hostNameInput" type="text" value="Nepal In You Host" />
+          </label>
+          <div class="inline-actions">
+            <button id="generateInviteButton" class="button button-primary">Generate Invite Link</button>
+            <button id="requestHostTokenButton" class="button button-secondary">Request Host Token</button>
+            <button id="joinHostRoomButton" class="button button-primary">Join Host Room</button>
+            <button id="leaveHostRoomButton" class="button button-secondary">Leave Room</button>
+            <button id="copyInviteButton" class="button button-secondary">Copy Link</button>
+          </div>
+          <label class="field">
+            <span>Invitation link</span>
+            <textarea id="inviteLinkOutput" rows="3" readonly></textarea>
+          </label>
+          <label class="field">
+            <span>Host token</span>
+            <textarea id="hostTokenOutput" rows="4" readonly></textarea>
+          </label>
+          <div class="guest-queue-header">
+            <h3>Studio participants</h3>
+            <span id="guestQueueHint" class="helper">Guests appear here after they open the invite and join.</span>
+          </div>
+          <ul id="guestQueue" class="guest-queue"></ul>
+          <div id="hostRemoteAudioMount" class="hidden"></div>
+        </article>
+
+        <article class="card">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Offline Shows</p>
+              <h2>Record and save</h2>
+            </div>
+            <span class="badge">Offline Ready</span>
+          </div>
+          <div class="inline-actions">
+            <button id="recordButton" class="button button-primary">Record Segment</button>
+            <button id="stopRecordButton" class="button button-secondary">Stop Recording</button>
+          </div>
+          <p id="recordingStatus" class="helper">
+            Record short segments from your microphone and save them to the offline library.
+          </p>
+          <label class="field">
+            <span>Import audio file</span>
+            <input id="offlineFileInput" type="file" accept="audio/*" />
+          </label>
+          <ul id="offlineLibrary" class="library"></ul>
+        </article>
+
+        <article class="card guest-card" id="guestCard">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Guest Lobby</p>
+              <h2 id="guestRoomTitle">Join the room</h2>
+            </div>
+            <span class="badge">Guest View</span>
+          </div>
+          <label class="field">
+            <span>Your guest name</span>
+            <input id="guestNameInput" type="text" placeholder="Your name" />
+          </label>
+          <div class="inline-actions">
+            <button id="joinGuestButton" class="button button-primary">Check In</button>
+            <button id="pingHostButton" class="button button-secondary">Raise Hand</button>
+          </div>
+          <p id="guestStatus" class="helper">
+            Open the invitation link on any device. The host can see you enter the queue.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <template id="offlineItemTemplate">
+      <li class="library-item">
+        <div>
+          <strong class="library-title"></strong>
+          <p class="library-meta"></p>
+        </div>
+        <div class="library-actions">
+          <button class="button button-small play-offline">Play</button>
+          <button class="button button-small button-secondary download-offline">Download</button>
+          <button class="button button-small button-danger delete-offline">Delete</button>
+        </div>
+      </li>
+    </template>
+
+    <template id="guestItemTemplate">
+      <li class="guest-item">
+        <div>
+          <strong class="guest-name"></strong>
+          <p class="guest-meta"></p>
+        </div>
+        <span class="guest-state"></span>
+      </li>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js"></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

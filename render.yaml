@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: nepal-in-you-radio
+    runtime: node
+    plan: free
+    buildCommand: "npm install"
+    startCommand: "npm start"
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: APP_BRAND_NAME
+        value: Nepal In You
+      - key: GUEST_TOKEN_TTL_SECONDS
+        value: 1800
+      - key: LIVEKIT_URL
+        sync: false
+      - key: LIVEKIT_API_KEY
+        sync: false
+      - key: LIVEKIT_API_SECRET
+        sync: false

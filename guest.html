@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nepal In You Guest Room</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <main class="app-shell">
+      <section class="hero card">
+        <div class="hero-copy">
+          <p class="eyebrow">Nepal In You</p>
+          <h1>Guest room access</h1>
+          <p class="lede">
+            Join your host room with a secure invite token. This page prepares the real
+            LiveKit connection details for your guest session.
+          </p>
+        </div>
+        <div class="hero-status">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span id="guestConnectivityStatus">Waiting for configuration…</span>
+          </div>
+          <dl class="metrics">
+            <div>
+              <dt>Room</dt>
+              <dd id="guestRoomMetric">Not set</dd>
+            </div>
+            <div>
+              <dt>Role</dt>
+              <dd>Guest</dd>
+            </div>
+            <div>
+              <dt>Token</dt>
+              <dd id="guestTokenMetric">Not requested</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Secure Join</p>
+              <h2>Request a guest token</h2>
+            </div>
+            <span class="badge">LiveKit</span>
+          </div>
+
+          <label class="field">
+            <span>Room name</span>
+            <input id="roomInput" type="text" />
+          </label>
+
+          <label class="field">
+            <span>Your display name</span>
+            <input id="nameInput" type="text" placeholder="Guest name" />
+          </label>
+
+          <div class="inline-actions">
+            <button id="requestTokenButton" class="button button-primary">Request Token</button>
+            <button id="joinRoomButton" class="button button-primary">Join Room</button>
+            <button id="leaveRoomButton" class="button button-secondary">Leave Room</button>
+            <button id="copyTokenButton" class="button button-secondary">Copy Token</button>
+          </div>
+
+          <p id="guestStatus" class="helper">
+            Add your name, then request a token from the local backend.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Connection Details</p>
+              <h2>Ready for real-time audio</h2>
+            </div>
+            <span class="badge">API</span>
+          </div>
+
+          <label class="field">
+            <span>LiveKit URL</span>
+            <input id="livekitUrlOutput" type="text" readonly />
+          </label>
+
+          <label class="field">
+            <span>Participant identity</span>
+            <input id="identityOutput" type="text" readonly />
+          </label>
+
+          <label class="field">
+            <span>JWT token</span>
+            <textarea id="tokenOutput" rows="10" readonly></textarea>
+          </label>
+
+          <div class="guest-queue-header">
+            <h3>Room activity</h3>
+            <span id="participantCount" class="helper">0 participants connected</span>
+          </div>
+          <ul id="participantList" class="guest-queue"></ul>
+          <div id="remoteAudioMount" class="hidden"></div>
+
+          <p class="helper">
+            This page can now request a token and connect with microphone audio when LiveKit is configured.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js"></script>
+    <script src="./guest.js" defer></script>
+  </body>
+</html>

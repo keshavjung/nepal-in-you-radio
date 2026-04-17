@@ -1,0 +1,12 @@
+{
+  "name": "nepal-in-you-radio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nepal In You radio app with LiveKit token API and offline-ready frontend.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
